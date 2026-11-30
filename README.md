@@ -32,11 +32,11 @@ Rather than displaying static screenshots or artificial mockups, the portfolio f
 
 | Project | Role / Recognition | Stack | Description |
 |---|---|---|---|
-| **[Oxide](https://github.com/getoxide/oxide)** · [Website](https://oxide.cavallinilorenzo.com) | Co-founder (Pre-release) | Rust · Tauri 2 · React | Desktop orchestrator running Claude Code, Codex, and Antigravity in isolated Git worktrees with turn-by-turn verification. Conceived and co-founded with Lorenzo Cavallini. |
+| **[Oxide](https://github.com/getoxide/oxide)** · [Website](https://getoxide.dev) | Co-founder (v1.0) | Rust · Tauri 2 · React | Open-source desktop terminal app for GitHub Projects with plain shells, Command blocks, a split Monaco Code workspace, and Issues & pull request Surfaces. Conceived and co-founded with Lorenzo Cavallini. |
 | **[SyncForge](https://github.com/itsmrma/SyncForge)** | Author | Rust · Tauri 2 · FFmpeg | Audio and subtitle alignment via FFT cross-correlation and lossless MKV remuxing, including an MCP server. |
 | **[Garda Chiese Alert](https://github.com/cavallinilorenzo/alert-app-garda-chiese)** | 1st Place · Hack4Water 2026 | Django · PostGIS · React · Gemini | Citizen reporting platform covering a 76,645-hectare river basin with geospatial and multi-modal AI triage. |
 | **[SCIoTeM Smart City](https://github.com/itsmrma)** | 2nd Place · SCIoTeM 2026 & 2025 | Embedded C · STM32 · LoRaWAN | Urban IoT sensing node with ultra-low power telemetry and bare-metal STM32 firmware. |
-| **[scrobbl.rs](https://github.com/itsmrma/scrobbl-rs)** | Author | Rust · SQLite WAL · Axum · React | Self-hosted music listening archive and analytics daemon. Background Spotify collection, multi-year archive ingestion, and personal rankings in a single binary. |
+| **[scrobbl.rs](https://github.com/itsmrma/scrobbl-rs)** · [Website](https://scrobblrs.benassimatteo.dev) | Author (v1.0) | Rust · SQLite WAL · Axum · React | Self-hosted music listening archive and analytics daemon. Collects Spotify listens, imports Spotify & ListenBrainz archives, and answers natural-language queries with a local Qwen3.5 2B SQL sandbox. |
 
 ---
 
@@ -47,7 +47,7 @@ benassimatteo.dev/
 ├── public/
 │   ├── _headers            # Cloudflare Pages security & framing rules
 │   ├── demos/oxide/        # Pre-built interactive web demo of Oxide with mock IPC
-│   ├── oxide-thread.png    # High-resolution Oxide fallback asset
+│   ├── oxide-workspace.png # High-resolution Oxide workspace screenshot
 │   ├── syncforge-preview.* # Preview assets for SyncForge
 │   └── scrobbl-preview.*   # Preview assets for scrobbl.rs
 ├── src/

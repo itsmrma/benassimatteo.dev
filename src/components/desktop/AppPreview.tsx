@@ -46,7 +46,7 @@ export const AppPreview = forwardRef<AppPreviewRef, AppPreviewProps>(
     const [isNearViewport, setIsNearViewport] = useState(false);
     const [isLoaded, setIsLoaded] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [activePillarKey, setActivePillarKey] = useState<string>('worktrees');
+    const [activePillarKey, setActivePillarKey] = useState<string>('projects');
     const [dimensions, setDimensions] = useState({ vw: 1140, vh: 720 });
 
     const previewMode = getAppPreviewMode({ isMobile, isModalOpen });

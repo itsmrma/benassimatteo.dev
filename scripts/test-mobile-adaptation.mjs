@@ -419,8 +419,8 @@ test('touchSafePreview: replaces microscopic inline iframe with crisp showcase c
   assert.equal(mobileMode.pillars.length, 3, 'Must highlight 3 architectural pillars');
 
   const pillarKeys = mobileMode.pillars.map((p) => p.key);
-  assert.ok(pillarKeys.includes('worktrees'), 'Includes Worktree Concurrency pillar');
-  assert.ok(pillarKeys.includes('premerge'), 'Includes Pre-Merge Verification Gate pillar');
+  assert.ok(pillarKeys.includes('projects'), 'Includes Projects & Terminals pillar');
+  assert.ok(pillarKeys.includes('github'), 'Includes GitHub & Code Workspace pillar');
   assert.ok(pillarKeys.includes('tauri2'), 'Includes Tauri 2 IPC Bridge pillar');
 
   // Desktop check: desktop mounts iframe directly
@@ -627,7 +627,7 @@ test('machineryGrid: structures 6 hardware/lab projects into a responsive high-d
   // Verify project identities and content
   const fanControl = projects.find((p) => p.id === 'amd-fan-control');
   assert.ok(fanControl, 'AMD Fan Control project exists');
-  assert.equal(fanControl.tech, 'Rust FFI');
+  assert.equal(fanControl.tech, 'Rust · Tauri');
   assert.equal(fanControl.githubUrl, 'https://github.com/itsmrma/amd-fan-control');
 
   const truenas = projects.find((p) => p.id === 'truenas-homelab');
