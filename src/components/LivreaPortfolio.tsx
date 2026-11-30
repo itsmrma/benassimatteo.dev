@@ -514,22 +514,22 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioPro
                 <HStack align="center" gap={2} wrap="wrap">
                   <Text type="code" size="sm" className="livrea-role-badge">Co-founder</Text>
                   <Text size="sm" color="secondary">
-                    with {cofounderLink} · pre-release, in active development
+                    with {cofounderLink} · v1.0, active development
                   </Text>
                 </HStack>
                 <Text as="p" color="primary" className="livrea-project-lead">{oxideProj.description}</Text>
-                <Text type="code" size="sm" color="secondary">{oxideProj.stack} · Git worktrees</Text>
+                <Text type="code" size="sm" color="secondary">{oxideProj.stack} · Projects &amp; Terminals</Text>
               </VStack>
 
               <VStack gap={0} width="100%" className="livrea-pillars-list">
-                <Pillar n="01" title="Isolated Git worktrees">
-                  Spawns Claude Code, Codex and Antigravity into independent worktrees so parallel turns never overwrite files.
+                <Pillar n="01" title="Projects and plain terminals">
+                  Opens local or cloned GitHub Projects with multiple plain shells, Warp-like Command blocks and Session restore — run any CLI or agent like claude or codex natively.
                 </Pillar>
-                <Pillar n="02" title="Pre-merge verification gate">
-                  Runs typechecking and test suites on every agent turn before reconciling into the primary branch.
+                <Pillar n="02" title="GitHub and Code workspace">
+                  Built-in Issues and Pull request Surfaces through gh (checks, reviews, auto-merge) alongside a split Monaco editor with on-demand language servers.
                 </Pillar>
-                <Pillar n="03" title="Rust and Tauri 2 backend">
-                  Agent sessions run as async channels in a Rust backend.
+                <Pillar n="03" title="Rust core and signed updates">
+                  oxide-core owns files, SQLite state and PTY shells behind typed tauri-specta IPC, with signed in-app updates and APT/DNF repositories.
                 </Pillar>
               </VStack>
 
@@ -542,17 +542,17 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioPro
             </VStack>
 
             <ProductWindow
-              title="Oxide — worktree workspace"
-              src="/oxide-thread.png"
-              alt="Oxide desktop interface with a Claude Code thread in the center and the pre-merge diff surface on the right"
+              title="Oxide — Projects, Terminals and Pull requests"
+              src="/oxide-workspace.png"
+              alt="Oxide desktop interface showing Open Projects and Terminals on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
               ratio={16 / 10}
-              caption="Parallel worktree threads and pre-merge verification"
-              meta="Pre-release"
+              caption="Plain terminals with Command blocks beside GitHub pull requests"
+              meta="v1.0 · MIT"
             />
           </HStack>
 
           <HStack justify="between" align="center" width="100%" className="livrea-bottom-strip livrea-intermediate-strip">
-            <Text type="code" size="sm" color="secondary">Systems programming · agent orchestration</Text>
+            <Text type="code" size="sm" color="secondary">Systems programming · desktop terminal</Text>
             <Text type="code" size="sm" color="secondary">2026 · ongoing</Text>
           </HStack>
         </VStack>
@@ -626,42 +626,45 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioPro
                 </HStack>
                 <HStack align="center" gap={2} wrap="wrap">
                   <Text type="code" size="sm" className="livrea-role-badge">Creator</Text>
-                  <Text size="sm" color="secondary">Pre-release · in active development</Text>
+                  <Text size="sm" color="secondary">v1.0 · self-hosted</Text>
                 </HStack>
                 <Text as="p" color="primary" className="livrea-project-lead">{scrobblProj.description}</Text>
-                <Text type="code" size="sm" color="secondary">{scrobblProj.stack} · Spotify Web API</Text>
+                <Text type="code" size="sm" color="secondary">{scrobblProj.stack} · Spotify &amp; ListenBrainz</Text>
               </VStack>
 
               <VStack gap={0} width="100%" className="livrea-pillars-list">
-                <Pillar n="01" title="Background collection and ingestion">
-                  Adaptive Spotify polling with duplicate reconciliation and multi-year JSON archive ingestion.
+                <Pillar n="01" title="Collection and multi-source import">
+                  Background Spotify polling with live Now playing plus idempotent imports from Spotify Extended History and ListenBrainz.
                 </Pillar>
-                <Pillar n="02" title="Dual SQLite databases in WAL mode">
-                  Keeps listening data (archive.db) separate from auth tokens (auth.db).
+                <Pillar n="02" title="Ask your archive with local SQL">
+                  Optional local Qwen3.5 2B model via llama.cpp translates questions into read-only SQL in a strict sandbox over ask_projection.db.
                 </Pillar>
-                <Pillar n="03" title="Single-binary distribution">
-                  Compiles the React and TypeScript frontend into the standalone Rust binary with bundled SQLite.
+                <Pillar n="03" title="Dual SQLite WAL and single binary">
+                  Separates archive.db from auth tokens (auth.db) and embeds the React 19 UI inside one Rust binary.
                 </Pillar>
               </VStack>
 
               <HStack gap={2} wrap="wrap">
                 <Button label="View on GitHub" variant="primary" href={scrobblProj.href} {...external} endContent={extIcon} />
+                {scrobblProj.website && (
+                  <Button label="Website" variant="secondary" href={scrobblProj.website} {...external} endContent={extIcon} />
+                )}
               </HStack>
             </VStack>
 
             <ProductWindow
-              title="scrobbl.rs — dashboard and history"
+              title="scrobbl.rs — overview, rankings and Ask"
               src="/scrobbl-preview.gif"
-              alt="scrobbl.rs dashboard with listening history, statistics charts and personal rankings"
+              alt="scrobbl.rs tour showing Overview, imports, music pages with rankings and star ratings, listening patterns, and Ask with local SQL"
               ratio={16 / 9}
-              caption="Listening dashboard, history queries and rankings"
-              meta="GPL-3.0"
+              caption="Overview, music rankings, listening patterns and local Ask SQL"
+              meta="v1.0 · GPL-3.0"
             />
           </HStack>
 
           <HStack justify="between" align="center" width="100%" className="livrea-bottom-strip livrea-intermediate-strip">
             <Text type="code" size="sm" color="secondary">Async Rust daemon · embedded SQLite WAL</Text>
-            <Text type="code" size="sm" color="secondary">2026 · active</Text>
+            <Text type="code" size="sm" color="secondary">2026 · v1.0</Text>
           </HStack>
         </VStack>
       </VStack>
