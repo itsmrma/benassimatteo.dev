@@ -573,7 +573,7 @@ export interface SectorWaypoint {
 export const SECTOR_WAYPOINTS: readonly SectorWaypoint[] = [
   { id: 'panel-1', num: '01', index: 1, title: 'About', label: 'Profile, highlights and links' },
   { id: 'panel-2', num: '02', index: 2, title: 'Hackathons', label: 'Team projects, 2025–2026' },
-  { id: 'panel-3', num: '03', index: 3, title: 'Oxide', label: 'Coding agents in parallel Git worktrees' },
+  { id: 'panel-3', num: '03', index: 3, title: 'Oxide', label: 'Desktop terminal for GitHub Projects' },
   { id: 'panel-4', num: '04', index: 4, title: 'SyncForge', label: 'Audio and subtitle sync in Rust' },
   { id: 'panel-5', num: '05', index: 5, title: 'scrobbl.rs', label: 'Self-hosted listening archive' },
   { id: 'panel-6', num: '06', index: 6, title: 'Embedded & GIS', label: 'STM32 firmware and PostGIS platform' },
@@ -730,22 +730,22 @@ export interface ArchitecturePillar {
 
 export const OXIDE_SHOWCASE_PILLARS: ArchitecturePillar[] = [
   {
-    key: 'worktrees',
+    key: 'projects',
     num: '01',
-    title: 'Worktree Concurrency',
-    subtitle: 'Isolated Git Worktrees',
+    title: 'Projects & Terminals',
+    subtitle: 'Plain Shells with Command Blocks',
     description:
-      'Spawns Claude Code, Codex, and Antigravity into independent worktrees so parallel turns never overwrite files or corrupt git index.',
-    spec: 'git worktree add · zero lock contention · parallel turns',
+      'Opens local or cloned GitHub Projects with multiple plain shells, Warp-like Command blocks, and Session restore.',
+    spec: 'oxide-core PTY · command blocks · session restore',
   },
   {
-    key: 'premerge',
+    key: 'github',
     num: '02',
-    title: 'Pre-Merge Gate',
-    subtitle: 'Automated Verification Gate',
+    title: 'GitHub & Code Workspace',
+    subtitle: 'Issues, Pull Requests & Monaco',
     description:
-      'Runs full typechecking and test suites on every agent turn before reconciling changes into the primary branch.',
-    spec: 'cargo check + tsc · gatekeeper validation · red/green receipts',
+      'Issues and Pull request Surfaces in the right dock via gh alongside a split Monaco editor with on-demand language servers.',
+    spec: 'gh CLI · checks & auto-merge · LSP on demand',
   },
   {
     key: 'tauri2',
@@ -753,8 +753,8 @@ export const OXIDE_SHOWCASE_PILLARS: ArchitecturePillar[] = [
     title: 'Tauri 2 IPC Bridge',
     subtitle: 'Native OS Rust Core',
     description:
-      'Low-memory native backend executing async subagent channels with high-throughput OS IPC performance.',
-    spec: 'Tauri 2 · Rust async channels · < 45MB RAM footprint',
+      'oxide-core owns files, SQLite state, and shells behind typed tauri-specta IPC, with signed in-app and APT/DNF updates.',
+    spec: 'Tauri 2 · tauri-specta · signed updates',
   },
 ];
 
@@ -851,10 +851,10 @@ export function getAuxiliaryMachineryProjects(): MachineryProject[] {
     {
       id: 'amd-fan-control',
       title: 'AMD Fan Control',
-      tech: 'Rust FFI',
+      tech: 'Rust · Tauri',
       category: 'SYSTEMS UTILITY',
       description:
-        'Low-level GPU fan curve utility built with Rust FFI binding to Linux sysfs hardware sensor monitors.',
+        'Lightweight AMD GPU fan curve utility for Windows (ADL Overdrive8) and Linux (amdgpu sysfs/hwmon) with Zero RPM controls and safe restore.',
       githubUrl: 'https://github.com/itsmrma/amd-fan-control',
     },
     {
@@ -872,7 +872,7 @@ export function getAuxiliaryMachineryProjects(): MachineryProject[] {
       tech: 'Home Assistant',
       category: 'ENERGY TELEMETRY',
       description:
-        'Custom Home Assistant telemetry integration for monitoring heat pump COP modulation and energy efficiency curves.',
+        'Read-only Home Assistant add-on combining ViCare entities with direct polling of a Viessmann 2701 controller.',
       githubUrl: 'https://github.com/itsmrma/viesmann-dashboard-hass',
     },
     {
@@ -890,7 +890,7 @@ export function getAuxiliaryMachineryProjects(): MachineryProject[] {
       tech: 'Live app',
       category: 'ANALYTICS ENGINE',
       description:
-        'Interactive streaming history explorer importing multiple years of Spotify account JSON archives.',
+        'Client-side streaming history explorer for Spotify exports, ListenBrainz, Last.fm, and private scrobbl.rs archives.',
       liveUrl: 'https://spotify-history-analyzer.benassimatteo.dev',
       githubUrl: 'https://github.com/itsmrma/spotify-history-analyzer',
     },
