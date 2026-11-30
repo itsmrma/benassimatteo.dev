@@ -18,20 +18,20 @@
     "versions:upload": "npm run build && wrangler versions upload"
   },
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.12",
-    "@astryxdesign/core": "^0.7.12",
-    "@astryxdesign/theme-neutral": "^0.7.12",
+    "@astryxdesign/cli": "^0.7.17",
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
     "@heroicons/react": "^2.2.0",
-    "@stylexjs/stylex": "^0.19.1",
+    "@stylexjs/stylex": "^0.19.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "typescript": "^5.8.0",
+    "typescript": "^7.0.2",
     "vite": "^8.4.0",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.168.0"
   }
 }
