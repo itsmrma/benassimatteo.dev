@@ -216,6 +216,7 @@ export const PATH_ITEMS: PathItem[] = [
 
 export const CONTACTS = {
   email: 'info@benassimatteo.dev',
+  privacyEmail: 'privacy@benassimatteo.dev',
   github: 'https://github.com/itsmrma',
   githubUsername: 'itsmrma',
   linkedin: 'https://www.linkedin.com/in/matteo-benassi-bb47b02b0/',

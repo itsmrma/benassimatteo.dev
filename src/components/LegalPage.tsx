@@ -27,7 +27,7 @@ const PRIVACY_EN: LegalSection[] = [
     title: 'Data Controller',
     paragraphs: [
       'This website (benassimatteo.dev) is a personal, non-commercial portfolio operated by Matteo Benassi, a Computer Engineering student based in Mantova (MN), Italy, acting as a private individual (no commercial activity or VAT registration).',
-      'Data Controller: Matteo Benassi — Mantova, Italy. Contact email for any privacy inquiry or to exercise your rights: info@benassimatteo.dev.',
+      'Data Controller: Matteo Benassi — Mantova, Italy. Dedicated contact email for any privacy inquiry or to exercise your rights: privacy@benassimatteo.dev.',
     ],
   },
   {
@@ -38,7 +38,7 @@ const PRIVACY_EN: LegalSection[] = [
     ],
     bullets: [
       'Technical connection and browsing data: when you visit this website, the hosting and edge delivery infrastructure (Cloudflare) automatically processes technical HTTP request data (such as IP address, timestamp, requested URL, HTTP status code, browser User-Agent and Referer header) strictly to deliver static files, protect against abuse/DDoS attacks and keep the site available. Legal basis: legitimate interest of the Controller (Art. 6(1)(f) GDPR). Application-level Workers observability (invocation logs and traces) is disabled.',
-      'Voluntary email correspondence: if you voluntarily send an email to info@benassimatteo.dev (or copy the address to contact me), I process your email address, name and any information or attachments you choose to include solely to read and reply to your message. Legal basis: performance of pre-contractual measures at your request (Art. 6(1)(b) GDPR) and/or legitimate interest in responding to inquiries (Art. 6(1)(f) GDPR).',
+      'Voluntary email correspondence: if you voluntarily send an email to info@benassimatteo.dev or privacy@benassimatteo.dev (or copy the address to contact me), I process your email address, name and any information or attachments you choose to include solely to read and reply to your message. Legal basis: performance of pre-contractual measures at your request (Art. 6(1)(b) GDPR) and/or legitimate interest in responding to inquiries (Art. 6(1)(f) GDPR).',
       'Compliance with legal obligations: where strictly necessary to comply with applicable EU or Italian law or lawful requests from authorities. Legal basis: legal obligation (Art. 6(1)(c) GDPR).',
     ],
   },
@@ -49,8 +49,8 @@ const PRIVACY_EN: LegalSection[] = [
       'Personal data is never sold, rented or shared with advertisers or data brokers. To host the website and receive emails, the Controller relies exclusively on the following service providers:',
     ],
     bullets: [
-      'Cloudflare, Inc. (San Francisco, CA, USA) — provides static website hosting (Cloudflare Workers Static Assets), DNS, TLS/CDN delivery, DDoS protection and Cloudflare Email Routing for info@benassimatteo.dev. Cloudflare acts as Data Processor under the Cloudflare Data Processing Addendum (Art. 28 GDPR). Transfers to the United States are safeguarded by the European Commission adequacy decision for the EU–US Data Privacy Framework (Cloudflare is certified) and Standard Contractual Clauses (SCCs).',
-      'Google LLC / Google Ireland Limited (Gmail) — receives and stores emails forwarded via Cloudflare Email Routing to info@benassimatteo.dev. Any transfer to the United States is safeguarded by the EU–US Data Privacy Framework adequacy decision and Standard Contractual Clauses (SCCs).',
+      'Cloudflare, Inc. (San Francisco, CA, USA) — provides static website hosting (Cloudflare Workers Static Assets), DNS, TLS/CDN delivery, DDoS protection and Cloudflare Email Routing for info@benassimatteo.dev and privacy@benassimatteo.dev. Cloudflare acts as Data Processor under the Cloudflare Data Processing Addendum (Art. 28 GDPR). Transfers to the United States are safeguarded by the European Commission adequacy decision for the EU–US Data Privacy Framework (Cloudflare is certified) and Standard Contractual Clauses (SCCs).',
+      'Google LLC / Google Ireland Limited (Gmail) — receives and stores emails forwarded via Cloudflare Email Routing to info@benassimatteo.dev and privacy@benassimatteo.dev. Any transfer to the United States is safeguarded by the EU–US Data Privacy Framework adequacy decision and Standard Contractual Clauses (SCCs).',
     ],
   },
   {
@@ -61,14 +61,14 @@ const PRIVACY_EN: LegalSection[] = [
     ],
     bullets: [
       'Technical infrastructure logs: Cloudflare Workers invocation log persistence is disabled in configuration; transient edge security/network logs managed by Cloudflare are retained only for the minimal operational window required for security and DDoS mitigation.',
-      'Email correspondence: messages sent to info@benassimatteo.dev are kept for the time necessary to handle the conversation or collaboration and are periodically deleted (ordinarily within 24 months of the last exchange), unless a longer period is needed for ongoing projects or legal obligations.',
+      'Email correspondence: messages sent to info@benassimatteo.dev or privacy@benassimatteo.dev are kept for the time necessary to handle the conversation or request and are periodically deleted (ordinarily within 24 months of the last exchange), unless a longer period is needed for ongoing projects or legal obligations.',
     ],
   },
   {
     num: '05',
     title: 'Nature of Provision and Automated Decision-Making',
     paragraphs: [
-      'Processing of technical connection data is necessary to serve the web pages requested by your browser. Providing personal data by emailing info@benassimatteo.dev is completely optional.',
+      'Processing of technical connection data is necessary to serve the web pages requested by your browser. Providing personal data by emailing info@benassimatteo.dev or privacy@benassimatteo.dev is completely optional.',
       'No profiling, behavioral tracking or automated decision-making within the meaning of Art. 22 GDPR is performed on this website.',
     ],
   },
@@ -90,7 +90,7 @@ const PRIVACY_EN: LegalSection[] = [
     num: '07',
     title: 'How to Exercise Rights and Right to Lodge a Complaint',
     paragraphs: [
-      'To exercise any of the above rights, write to info@benassimatteo.dev. Requests are answered without undue delay and at the latest within one month (Art. 12(3) GDPR).',
+      'To exercise any of the above rights, write to privacy@benassimatteo.dev. Requests are answered without undue delay and at the latest within one month (Art. 12(3) GDPR).',
       'If you believe that processing of your personal data infringes the GDPR or Italian privacy law, you also have the right to lodge a complaint with the Italian Supervisory Authority (Art. 77 GDPR): Garante per la Protezione dei Dati Personali, Piazza Venezia 11, 00187 Roma, Italy — PEC: protocollo@pec.gpdp.it — https://www.garanteprivacy.it.',
     ],
   },
@@ -110,7 +110,7 @@ const PRIVACY_IT: LegalSection[] = [
     title: 'Titolare del Trattamento',
     paragraphs: [
       'Il presente sito web (benassimatteo.dev) è un portfolio personale non commerciale gestito da Matteo Benassi, studente di Ingegneria Informatica residente in provincia di Mantova (MN), Italia, in qualità di soggetto privato (senza Partita IVA né attività commerciale o professionale abituale).',
-      'Titolare del Trattamento: Matteo Benassi — Mantova, Italia. Email di contatto per qualsiasi richiesta in materia di privacy o per l’esercizio dei diritti: info@benassimatteo.dev.',
+      'Titolare del Trattamento: Matteo Benassi — Mantova, Italia. Email dedicata per qualsiasi richiesta in materia di privacy o per l’esercizio dei diritti: privacy@benassimatteo.dev.',
     ],
   },
   {
@@ -121,7 +121,7 @@ const PRIVACY_IT: LegalSection[] = [
     ],
     bullets: [
       'Dati tecnici di navigazione e connessione: durante l’accesso al sito, l’infrastruttura di hosting ed edge delivery (Cloudflare) tratta automaticamente dati tecnici della richiesta HTTP (quali indirizzo IP, data e ora, URL richiesto, codice di stato, User-Agent del browser e header Referer) al solo fine di erogare i file statici, prevenire abusi/attacchi DDoS e garantire la sicurezza del servizio. Base giuridica: legittimo interesse del Titolare (Art. 6, par. 1, lett. f, GDPR). L’observability applicativa su Cloudflare Workers (log di invocazione e trace) è disattivata.',
-      'Comunicazioni volontarie via email: l’invio facoltativo e volontario di email a info@benassimatteo.dev comporta l’acquisizione dell’indirizzo del mittente, del nome e degli eventuali dati o allegati inseriti nel messaggio, trattati esclusivamente per rispondere alla richiesta. Base giuridica: esecuzione di misure precontrattuali adottate su richiesta dell’interessato (Art. 6, par. 1, lett. b, GDPR) e/o legittimo interesse a riscontrare le comunicazioni ricevute (Art. 6, par. 1, lett. f, GDPR).',
+      'Comunicazioni volontarie via email: l’invio facoltativo e volontario di email a info@benassimatteo.dev o privacy@benassimatteo.dev comporta l’acquisizione dell’indirizzo del mittente, del nome e degli eventuali dati o allegati inseriti nel messaggio, trattati esclusivamente per rispondere alla richiesta. Base giuridica: esecuzione di misure precontrattuali adottate su richiesta dell’interessato (Art. 6, par. 1, lett. b, GDPR) e/o legittimo interesse a riscontrare le comunicazioni ricevute (Art. 6, par. 1, lett. f, GDPR).',
       'Adempimento di obblighi di legge: laddove strettamente necessario per ottemperare a norme UE o italiane o a ordini dell’Autorità. Base giuridica: obbligo legale (Art. 6, par. 1, lett. c, GDPR).',
     ],
   },
@@ -132,8 +132,8 @@ const PRIVACY_IT: LegalSection[] = [
       'I dati personali non vengono mai venduti, ceduti o condivisi con reti pubblicitarie o data broker. Per l’erogazione del sito e la gestione della posta elettronica, il Titolare si avvale esclusivamente dei seguenti fornitori:',
     ],
     bullets: [
-      'Cloudflare, Inc. (San Francisco, CA, USA) — fornisce l’hosting statico (Cloudflare Workers Static Assets), DNS, distribuzione CDN/TLS, protezione DDoS e il servizio Cloudflare Email Routing per info@benassimatteo.dev. Cloudflare opera quale Responsabile del Trattamento ai sensi del Cloudflare Data Processing Addendum (Art. 28 GDPR). Il trasferimento verso gli Stati Uniti è garantito dalla Decisione di Adeguatezza della Commissione Europea relativa all’EU–US Data Privacy Framework (a cui Cloudflare aderisce) e dalle Clausole Contrattuali Tipo (SCC).',
-      'Google LLC / Google Ireland Limited (Gmail) — riceve e conserva le email inoltrate da Cloudflare Email Routing verso info@benassimatteo.dev. Gli eventuali trasferimenti verso gli Stati Uniti sono tutelati dalla Decisione di Adeguatezza EU–US Data Privacy Framework e dalle Clausole Contrattuali Tipo (SCC).',
+      'Cloudflare, Inc. (San Francisco, CA, USA) — fornisce l’hosting statico (Cloudflare Workers Static Assets), DNS, distribuzione CDN/TLS, protezione DDoS e il servizio Cloudflare Email Routing per info@benassimatteo.dev e privacy@benassimatteo.dev. Cloudflare opera quale Responsabile del Trattamento ai sensi del Cloudflare Data Processing Addendum (Art. 28 GDPR). Il trasferimento verso gli Stati Uniti è garantito dalla Decisione di Adeguatezza della Commissione Europea relativa all’EU–US Data Privacy Framework (a cui Cloudflare aderisce) e dalle Clausole Contrattuali Tipo (SCC).',
+      'Google LLC / Google Ireland Limited (Gmail) — riceve e conserva le email inoltrate da Cloudflare Email Routing verso info@benassimatteo.dev e privacy@benassimatteo.dev. Gli eventuali trasferimenti verso gli Stati Uniti sono tutelati dalla Decisione di Adeguatezza EU–US Data Privacy Framework e dalle Clausole Contrattuali Tipo (SCC).',
     ],
   },
   {
@@ -144,14 +144,14 @@ const PRIVACY_IT: LegalSection[] = [
     ],
     bullets: [
       'Log tecnici infrastrutturali: la persistenza dei log di invocazione Workers è disabilitata; gli eventuali log transitori di rete/sicurezza gestiti da Cloudflare sono conservati per il solo intervallo tecnico minimo necessario alla sicurezza e alla mitigazione di abusi.',
-      'Corrispondenza email: i messaggi ricevuti su info@benassimatteo.dev sono conservati per il tempo necessario a gestire la richiesta o la collaborazione e cancellati periodicamente (di norma entro 24 mesi dall’ultimo scambio), salvo progetti in corso o obblighi di legge.',
+      'Corrispondenza email: i messaggi ricevuti su info@benassimatteo.dev o privacy@benassimatteo.dev sono conservati per il tempo necessario a gestire la richiesta o la collaborazione e cancellati periodicamente (di norma entro 24 mesi dall’ultimo scambio), salvo progetti in corso o obblighi di legge.',
     ],
   },
   {
     num: '05',
     title: 'Natura del Conferimento e Assenza di Profilazione',
     paragraphs: [
-      'Il trattamento dei dati tecnici di connessione è necessario per consentire la trasmissione delle pagine web richieste dal browser. L’invio di comunicazioni via email a info@benassimatteo.dev è del tutto facoltativo.',
+      'Il trattamento dei dati tecnici di connessione è necessario per consentire la trasmissione delle pagine web richieste dal browser. L’invio di comunicazioni via email a info@benassimatteo.dev o privacy@benassimatteo.dev è del tutto facoltativo.',
       'Su questo sito non viene effettuata alcuna attività di profilazione, tracciamento comportamentale né alcun processo decisionale automatizzato ai sensi dell’Art. 22 GDPR.',
     ],
   },
@@ -173,7 +173,7 @@ const PRIVACY_IT: LegalSection[] = [
     num: '07',
     title: 'Modalità di Esercizio dei Diritti e Reclamo al Garante',
     paragraphs: [
-      'Per esercitare i propri diritti è possibile scrivere in qualsiasi momento a info@benassimatteo.dev. Il Titolare fornirà riscontro senza ingiustificato ritardo e comunque entro un mese dalla richiesta (Art. 12, par. 3, GDPR).',
+      'Per esercitare i propri diritti è possibile scrivere in qualsiasi momento a privacy@benassimatteo.dev. Il Titolare fornirà riscontro senza ingiustificato ritardo e comunque entro un mese dalla richiesta (Art. 12, par. 3, GDPR).',
       'Qualora ritenga che il trattamento violi il GDPR o il D.Lgs. 196/2003 (Codice Privacy), l’interessato ha il diritto di proporre reclamo all’Autorità di controllo competente (Art. 77 GDPR): Garante per la Protezione dei Dati Personali, Piazza Venezia 11, 00187 Roma — PEC: protocollo@pec.gpdp.it — https://www.garanteprivacy.it.',
     ],
   },
@@ -434,8 +434,8 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
             <Text type="code" size="sm" color="secondary">
               © 2026 Matteo Benassi · Mantova, Italy
             </Text>
-            <Link href={`mailto:${CONTACTS.email}`} color="secondary" className="livrea-inline-link">
-              {CONTACTS.email}
+            <Link href={`mailto:${CONTACTS.privacyEmail}`} color="secondary" className="livrea-inline-link">
+              {CONTACTS.privacyEmail}
             </Link>
           </HStack>
           <HStack align="center" gap={3} wrap="wrap">
