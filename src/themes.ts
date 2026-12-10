@@ -15,9 +15,9 @@ export const themeLivrea = defineTheme({
   name: 'livrea-motorsport',
   extends: baseTheme,
   tokens: {
-    '--font-family-heading': '"Space Grotesk", "Archivo", -apple-system, BlinkMacSystemFont, sans-serif',
-    '--font-family-body': '"Archivo", -apple-system, BlinkMacSystemFont, sans-serif',
-    '--font-family-code': '"Geist Mono", ui-monospace, monospace',
+    '--font-family-heading': '"Space Grotesk Variable", "Space Grotesk", "Archivo Variable", "Archivo", -apple-system, BlinkMacSystemFont, sans-serif',
+    '--font-family-body': '"Archivo Variable", "Archivo", -apple-system, BlinkMacSystemFont, sans-serif',
+    '--font-family-code': '"Geist Mono Variable", "Geist Mono", ui-monospace, monospace',
 
     // Graphite ramp, tinted a touch towards carbon blue
     '--color-background-body': '#0E0F12',

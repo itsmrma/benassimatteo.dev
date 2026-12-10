@@ -14,6 +14,7 @@ export interface MobileWaypointHudProps {
   activeSector: number;
   onScrollToSector: (sectorId: string) => void;
   scrollProgress?: number;
+  onNavigate?: (path: '/' | '/privacy' | '/cookies') => void;
 }
 
 // The sheet locks body scroll while open; wait for it to release before
@@ -23,6 +24,7 @@ const SHEET_EXIT_MS = 260;
 export function MobileWaypointHud({
   activeSector,
   onScrollToSector,
+  onNavigate,
 }: MobileWaypointHudProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pendingJump = useRef<number | null>(null);
@@ -117,6 +119,37 @@ export function MobileWaypointHud({
               );
             })}
           </VStack>
+
+          <HStack align="center" gap={4} width="100%" className="livrea-sheet-legal">
+            <Link
+              href="/privacy"
+              color="secondary"
+              className="livrea-card-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  setIsOpen(false);
+                  onNavigate('/privacy');
+                }
+              }}
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/cookies"
+              color="secondary"
+              className="livrea-card-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  setIsOpen(false);
+                  onNavigate('/cookies');
+                }
+              }}
+            >
+              Cookie Policy
+            </Link>
+          </HStack>
         </VStack>
       </BottomSheet>
     </VStack>
