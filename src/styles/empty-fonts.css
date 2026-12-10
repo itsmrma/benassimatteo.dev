@@ -1,0 +1,3 @@
+/* Intentional no-op: overrides @astryxdesign/theme-neutral/fonts.css so no
+ * external Google Fonts @import (Figtree) can ever leak into the bundle.
+ * All fonts are self-hosted via @fontsource-variable/* in src/main.tsx. */

@@ -31,6 +31,7 @@ import { MobileWaypointHud } from './MobileWaypointHud';
 interface LivreaPortfolioProps {
   onCopyEmail?: () => void;
   emailCopied?: boolean;
+  onNavigate?: (path: '/' | '/privacy' | '/cookies') => void;
 }
 
 const PANELS = SECTOR_WAYPOINTS;
@@ -126,7 +127,7 @@ function ProductWindow({
   );
 }
 
-export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioProps) {
+export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: LivreaPortfolioProps) {
   const [activePanel, setActivePanel] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -311,6 +312,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioPro
         activeSector={activePanel}
         onScrollToSector={scrollToPanel}
         scrollProgress={scrollProgress}
+        onNavigate={onNavigate}
       />
 
       {/* Desktop: section rail */}
@@ -989,10 +991,46 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied }: LivreaPortfolioPro
             </VStack>
           </VStack>
 
-          <HStack justify="center" align="center" width="100%" className="livrea-bottom-strip livrea-finish-strip">
+          <HStack
+            as="footer"
+            justify="between"
+            align="center"
+            wrap="wrap"
+            gap={3}
+            width="100%"
+            className="livrea-bottom-strip livrea-finish-strip"
+          >
             <Text type="code" size="sm" color="secondary">
               © 2026 Matteo Benassi · Mantova, Italy
             </Text>
+            <HStack as="nav" align="center" gap={4} wrap="wrap" aria-label="Legal" className="livrea-footer-legal">
+              <Link
+                href="/privacy"
+                color="secondary"
+                className="livrea-card-link"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/privacy');
+                  }
+                }}
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/cookies"
+                color="secondary"
+                className="livrea-card-link"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/cookies');
+                  }
+                }}
+              >
+                Cookie Policy
+              </Link>
+            </HStack>
           </HStack>
         </VStack>
       </VStack>
