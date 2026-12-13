@@ -24,7 +24,7 @@ Rather than displaying static screenshots or artificial mockups, the portfolio f
 - **Live In-Browser App Previews**: Embedded live frontend of Oxide inside a sandboxed iframe with deterministic IPC mock fixtures, alongside interactive showcases for SyncForge and scrobbl.rs.
 - **Motorsport Telemetry Canvas**: Procedural canvas-rendered background simulating racing telemetry data channels and time-series telemetry plots.
 - **Astryx Design System**: Fully built on `@astryxdesign/core` layout primitives and semantic design tokens, strictly avoiding unstyled `<div>` / `<span>` primitives.
-- **Responsive Snap Scroll**: 9 distinct telemetry panels (Chassis, Podium, Oxide, SyncForge, Scrobbl, Embedded, Machinery, Grid, Contact) with smooth keyboard and scroll navigation.
+- **Responsive Snap Scroll**: 9 distinct telemetry panels (Chassis, Podium, Oxide, Scrobbl, SyncForge, Embedded, Machinery, Grid, Contact) with smooth keyboard and scroll navigation.
 
 ---
 
@@ -32,11 +32,11 @@ Rather than displaying static screenshots or artificial mockups, the portfolio f
 
 | Project | Role / Recognition | Stack | Description |
 |---|---|---|---|
-| **[Oxide](https://github.com/getoxide/oxide)** · [Website](https://getoxide.dev) | Co-founder (v1.0) | Rust · Tauri 2 · React | Open-source desktop terminal app for GitHub Projects with plain shells, Command blocks, a split Monaco Code workspace, and Issues & pull request Surfaces. Conceived and co-founded with Lorenzo Cavallini. |
+| **[Oxide](https://github.com/getoxide/oxide)** · [Website](https://getoxide.dev) | Co-founder (v1.0) | Rust · GPUI | Open-source desktop terminal app for GitHub Projects with plain shells, Command blocks, a native GPUI Code workspace, and Issues & pull request Surfaces. Conceived and co-founded with Lorenzo Cavallini. |
+| **[scrobbl.rs](https://github.com/itsmrma/scrobbl-rs)** · [Website](https://scrobblrs.benassimatteo.dev) | Author (v1.0) | Rust · SQLite WAL · Axum · React | Self-hosted music listening archive and analytics daemon. Collects Spotify listens, imports Spotify & ListenBrainz archives, and answers natural-language queries with a local Qwen3.5 2B SQL sandbox. |
 | **[SyncForge](https://github.com/itsmrma/SyncForge)** | Author | Rust · Tauri 2 · FFmpeg | Audio and subtitle alignment via FFT cross-correlation and lossless MKV remuxing, including an MCP server. |
 | **[Garda Chiese Alert](https://github.com/cavallinilorenzo/alert-app-garda-chiese)** | 1st Place · Hack4Water 2026 | Django · PostGIS · React · Gemini | Citizen reporting platform covering a 76,645-hectare river basin with geospatial and multi-modal AI triage. |
 | **[SCIoTeM Smart City](https://github.com/itsmrma)** | 2nd Place · SCIoTeM 2026 & 2025 | Embedded C · STM32 · LoRaWAN | Urban IoT sensing node with ultra-low power telemetry and bare-metal STM32 firmware. |
-| **[scrobbl.rs](https://github.com/itsmrma/scrobbl-rs)** · [Website](https://scrobblrs.benassimatteo.dev) | Author (v1.0) | Rust · SQLite WAL · Axum · React | Self-hosted music listening archive and analytics daemon. Collects Spotify listens, imports Spotify & ListenBrainz archives, and answers natural-language queries with a local Qwen3.5 2B SQL sandbox. |
 
 ---
 
