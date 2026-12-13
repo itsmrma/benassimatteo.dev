@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode, type CSSProperties } from 'react';
 import {
   Section,
   VStack,
@@ -87,6 +87,8 @@ function ProductWindow({
   title,
   src,
   alt,
+  width,
+  height,
   ratio,
   caption,
   meta,
@@ -94,6 +96,8 @@ function ProductWindow({
   title: string;
   src: string;
   alt: string;
+  width: number;
+  height: number;
   ratio: number;
   caption: string;
   meta: string;
@@ -112,7 +116,15 @@ function ProductWindow({
           </Text>
         </HStack>
         <AspectRatio ratio={ratio} fit="cover">
-          <img src={src} alt={alt} className="livrea-app-screenshot" loading="lazy" />
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            className="livrea-app-screenshot"
+            loading="lazy"
+            decoding="async"
+          />
         </AspectRatio>
       </VStack>
       <HStack justify="between" align="start" gap={3} width="100%" className="livrea-stage-caption">
@@ -131,15 +143,36 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
   const [activePanel, setActivePanel] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = (e?: React.MouseEvent) => {
     if (e) e.preventDefault();
     if (onCopyEmail) {
       onCopyEmail();
-    } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(CONTACTS.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+    } else if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(CONTACTS.email)
+        .then(() => {
+          setCopied(true);
+          if (copyTimerRef.current !== null) {
+            window.clearTimeout(copyTimerRef.current);
+          }
+          copyTimerRef.current = window.setTimeout(() => {
+            setCopied(false);
+            copyTimerRef.current = null;
+          }, 2000);
+        })
+        .catch(() => {
+          setCopied(false);
+        });
     }
   };
 
@@ -152,20 +185,25 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
   activePanelRef.current = activePanel;
 
   const scrollToPanel = (id: string) => {
+    const behavior: ScrollBehavior =
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+
     if (id === 'panel-1' && typeof window !== 'undefined') {
       const container = document.querySelector<HTMLElement>('.livrea-snap-container');
       const isMobile = isMobileViewport();
       if (isMobile) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
         return;
       } else if (container && container.scrollHeight > container.clientHeight) {
-        container.scrollTo({ top: 0, behavior: 'smooth' });
+        container.scrollTo({ top: 0, behavior });
         return;
       }
     }
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior, block: 'start' });
     }
   };
 
@@ -302,10 +340,22 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
 
       {/* Scroll progress: the one live livery line */}
       <HStack className="livrea-progress-track" aria-hidden="true">
-        <Text as="span" className="livrea-progress-bar" style={{ width: `${scrollProgress}%` }}>
+        <Text
+          as="span"
+          className="livrea-progress-bar"
+          style={{ '--livrea-scroll-progress': scrollProgress / 100 } as CSSProperties}
+        >
           {' '}
         </Text>
       </HStack>
+
+      <Link href="#main-content" className="visually-hidden livrea-skip-link">
+        Skip to main content
+      </Link>
+
+      <Text as="p" role="status" aria-live="polite" aria-atomic="true" className="visually-hidden">
+        {isCopied ? 'Email address copied to clipboard.' : ''}
+      </Text>
 
       {/* Mobile: section bar + bottom sheet picker */}
       <MobileWaypointHud
@@ -344,6 +394,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
       </VStack>
 
       {/* 01 — About */}
+      <VStack as="main" id="main-content" tabIndex={-1} width="100%" gap={0} className="livrea-main-content">
       <VStack as="section" id="panel-1" className="livrea-panel livrea-panel-01">
         <VStack justify="between" height="100%" width="100%" className="livrea-panel-inner">
           <SectorHeader num="01" label="About" meta={`Updated ${IDENTITY.lastUpdated}`} />
@@ -441,7 +492,13 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                     PostGIS polygon checks on GIST indices and Gemini triage of voice reports.
                   </Text>
                 </VStack>
-                <Link href="https://github.com/cavallinilorenzo/alert-app-garda-chiese" {...external} color="primary" className="livrea-card-link">
+                <Link
+                  href="https://github.com/cavallinilorenzo/alert-app-garda-chiese"
+                  {...external}
+                  color="primary"
+                  className="livrea-card-link"
+                  aria-label="View on GitHub — Garda Chiese Alert"
+                >
                   View on GitHub ↗
                 </Link>
               </VStack>
@@ -464,7 +521,13 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                     Survival analysis computing failure hazard curves for luminaire fleets, with automated technician dispatch.
                   </Text>
                 </VStack>
-                <Link href="https://github.com/cavallinilorenzo/street-lighting-predictive-maintenance" {...external} color="primary" className="livrea-card-link">
+                <Link
+                  href="https://github.com/cavallinilorenzo/street-lighting-predictive-maintenance"
+                  {...external}
+                  color="primary"
+                  className="livrea-card-link"
+                  aria-label="View on GitHub — Smart Beam"
+                >
                   View on GitHub ↗
                 </Link>
               </VStack>
@@ -487,7 +550,13 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                     Envelope verification, embedded content extraction and structured Italian legal summaries.
                   </Text>
                 </VStack>
-                <Link href="https://github.com/itsmrma/hackathon-p7m-ai-summarizer" {...external} color="primary" className="livrea-card-link">
+                <Link
+                  href="https://github.com/itsmrma/hackathon-p7m-ai-summarizer"
+                  {...external}
+                  color="primary"
+                  className="livrea-card-link"
+                  aria-label="View on GitHub — P7M AI Summarizer"
+                >
                   View on GitHub ↗
                 </Link>
               </VStack>
@@ -510,7 +579,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             <VStack gap={5} className="livrea-split-left-col">
               <VStack gap={3}>
                 <HStack align="center" gap={3}>
-                  <img src="/oxide-icon.svg" alt="" className="livrea-project-logo" />
+                  <img src="/oxide-icon.svg" alt="" width={48} height={48} className="livrea-project-logo" loading="lazy" decoding="async" />
                   <Heading level={2} className="livrea-massive-title">{oxideProj.title}</Heading>
                 </HStack>
                 <HStack align="center" gap={2} wrap="wrap">
@@ -536,9 +605,23 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               </VStack>
 
               <HStack gap={2} wrap="wrap">
-                <Button label="View on GitHub" variant="primary" href={oxideProj.href} {...external} endContent={extIcon} />
+                <Button
+                  label="View on GitHub"
+                  variant="primary"
+                  href={oxideProj.href}
+                  {...external}
+                  endContent={extIcon}
+                  aria-label="View on GitHub — Oxide"
+                />
                 {oxideProj.website && (
-                  <Button label="Website" variant="secondary" href={oxideProj.website} {...external} endContent={extIcon} />
+                  <Button
+                    label="Website"
+                    variant="secondary"
+                    href={oxideProj.website}
+                    {...external}
+                    endContent={extIcon}
+                    aria-label="Website — Oxide"
+                  />
                 )}
               </HStack>
             </VStack>
@@ -547,6 +630,8 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               title="Oxide — Projects, Terminals and Pull requests"
               src="/oxide-workspace.png"
               alt="Oxide desktop interface showing Open Projects and Terminals on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
+              width={1920}
+              height={1200}
               ratio={16 / 10}
               caption="Plain terminals with Command blocks beside GitHub pull requests"
               meta="v1.0 · MIT"
@@ -569,7 +654,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             <VStack gap={5} className="livrea-split-left-col">
               <VStack gap={3}>
                 <HStack align="center" gap={3}>
-                  <img src="/syncforge-icon.svg" alt="" className="livrea-project-logo" />
+                  <img src="/syncforge-icon.svg" alt="" width={48} height={48} className="livrea-project-logo" loading="lazy" decoding="async" />
                   <Heading level={2} className="livrea-massive-title">{syncforgeProj.title}</Heading>
                 </HStack>
                 <HStack align="center" gap={2} wrap="wrap">
@@ -593,7 +678,14 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               </VStack>
 
               <HStack gap={2} wrap="wrap">
-                <Button label="View on GitHub" variant="primary" href={syncforgeProj.href} {...external} endContent={extIcon} />
+                <Button
+                  label="View on GitHub"
+                  variant="primary"
+                  href={syncforgeProj.href}
+                  {...external}
+                  endContent={extIcon}
+                  aria-label="View on GitHub — SyncForge"
+                />
               </HStack>
             </VStack>
 
@@ -601,6 +693,8 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               title="SyncForge — waveform and audio DSP"
               src="/syncforge-preview.gif"
               alt="SyncForge desktop preview with waveform analysis"
+              width={960}
+              height={540}
               ratio={16 / 9}
               caption="Batch track alignment and metadata editing"
               meta="FFmpeg + Rust"
@@ -623,7 +717,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             <VStack gap={5} className="livrea-split-left-col">
               <VStack gap={3}>
                 <HStack align="center" gap={3}>
-                  <img src="/scrobbl-icon.svg" alt="" className="livrea-project-logo" />
+                  <img src="/scrobbl-icon.svg" alt="" width={48} height={48} className="livrea-project-logo" loading="lazy" decoding="async" />
                   <Heading level={2} className="livrea-massive-title">scrobbl.rs</Heading>
                 </HStack>
                 <HStack align="center" gap={2} wrap="wrap">
@@ -647,9 +741,23 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               </VStack>
 
               <HStack gap={2} wrap="wrap">
-                <Button label="View on GitHub" variant="primary" href={scrobblProj.href} {...external} endContent={extIcon} />
+                <Button
+                  label="View on GitHub"
+                  variant="primary"
+                  href={scrobblProj.href}
+                  {...external}
+                  endContent={extIcon}
+                  aria-label="View on GitHub — scrobbl.rs"
+                />
                 {scrobblProj.website && (
-                  <Button label="Website" variant="secondary" href={scrobblProj.website} {...external} endContent={extIcon} />
+                  <Button
+                    label="Website"
+                    variant="secondary"
+                    href={scrobblProj.website}
+                    {...external}
+                    endContent={extIcon}
+                    aria-label="Website — scrobbl.rs"
+                  />
                 )}
               </HStack>
             </VStack>
@@ -658,6 +766,8 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               title="scrobbl.rs — overview, rankings and Ask"
               src="/scrobbl-preview.gif"
               alt="scrobbl.rs tour showing Overview, imports, music pages with rankings and star ratings, listening patterns, and Ask with local SQL"
+              width={960}
+              height={540}
               ratio={16 / 9}
               caption="Overview, music rankings, listening patterns and local Ask SQL"
               meta="v1.0 · GPL-3.0"
@@ -690,7 +800,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
               <VStack gap={3} className="livrea-system-split-box">
                 <HStack justify="between" align="center" wrap="wrap" gap={2}>
                   <HStack align="center" gap={2}>
-                    <img src="/garda-chiese-logo.png" alt="" className="livrea-garda-logo" />
+                    <img src="/garda-chiese-logo.png" alt="" width={689} height={160} className="livrea-garda-logo" loading="lazy" decoding="async" />
                     <Text type="code" size="sm" color="secondary">Spatial platform</Text>
                   </HStack>
                   <Text type="code" size="sm" color="secondary">1st place · Hack4Water</Text>
@@ -705,7 +815,14 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                   <Text type="code" size="sm" color="secondary">{gardaProj.stack}</Text>
                 </VStack>
                 <HStack>
-                  <Button label="View on GitHub" variant="secondary" href={gardaProj.href} {...external} endContent={extIcon} />
+                  <Button
+                    label="View on GitHub"
+                    variant="secondary"
+                    href={gardaProj.href}
+                    {...external}
+                    endContent={extIcon}
+                    aria-label="View on GitHub — Garda Chiese Alert"
+                  />
                 </HStack>
               </VStack>
 
@@ -724,7 +841,14 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                   <Text type="code" size="sm" color="secondary">{stm32Proj.stack}</Text>
                 </VStack>
                 <HStack>
-                  <Button label="View on GitHub" variant="secondary" href={stm32Proj.href} {...external} endContent={extIcon} />
+                  <Button
+                    label="View on GitHub"
+                    variant="secondary"
+                    href={stm32Proj.href}
+                    {...external}
+                    endContent={extIcon}
+                    aria-label="View on GitHub — STM32 Smart Garden"
+                  />
                 </HStack>
               </VStack>
             </HStack>
@@ -769,12 +893,24 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                   {(item.liveUrl || item.githubUrl) && (
                     <HStack gap={4} wrap="wrap" className="livrea-card-actions">
                       {item.liveUrl && (
-                        <Link href={item.liveUrl} {...external} color="primary" className="livrea-card-link">
+                        <Link
+                          href={item.liveUrl}
+                          {...external}
+                          color="primary"
+                          className="livrea-card-link"
+                          aria-label={`Open live app — ${item.title}`}
+                        >
                           Open live app ↗
                         </Link>
                       )}
                       {item.githubUrl && (
-                        <Link href={item.githubUrl} {...external} color={item.liveUrl ? 'secondary' : 'primary'} className="livrea-card-link">
+                        <Link
+                          href={item.githubUrl}
+                          {...external}
+                          color={item.liveUrl ? 'secondary' : 'primary'}
+                          className="livrea-card-link"
+                          aria-label={`View on GitHub — ${item.title}`}
+                        >
                           View on GitHub ↗
                         </Link>
                       )}
@@ -969,8 +1105,8 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                         <Text color="primary" weight="medium">{action.subtitle}</Text>
                       </VStack>
                       <HStack gap={2}>
-                        <Button label="EN" size="sm" variant="secondary" href={CONTACTS.cvEn} {...external} aria-label="CV in English (PDF)" />
-                        <Button label="IT" size="sm" variant="secondary" href={CONTACTS.cvIt} {...external} aria-label="CV in Italian (PDF)" />
+                        <Button label="EN" size="sm" variant="secondary" href={CONTACTS.cvEn} {...external} aria-label="EN — CV in English (PDF)" />
+                        <Button label="IT" size="sm" variant="secondary" href={CONTACTS.cvIt} {...external} aria-label="IT — CV in Italian (PDF)" />
                       </HStack>
                     </HStack>
                   );
@@ -1033,6 +1169,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             </HStack>
           </HStack>
         </VStack>
+      </VStack>
       </VStack>
     </Section>
   );

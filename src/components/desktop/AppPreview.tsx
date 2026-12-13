@@ -53,14 +53,18 @@ export const AppPreview = forwardRef<AppPreviewRef, AppPreviewProps>(
     const activePillar =
       OXIDE_SHOWCASE_PILLARS.find((p) => p.key === activePillarKey) ??
       OXIDE_SHOWCASE_PILLARS[0];
+    const expectedOrigin =
+      typeof window !== 'undefined'
+        ? new URL(src, window.location.origin).origin
+        : '';
 
     // Imperative API for parent (e.g. Red reset button)
     useImperativeHandle(
       ref,
       () => ({
         reset: () => {
-          if (iframeRef.current?.contentWindow) {
-            iframeRef.current.contentWindow.postMessage({ type: 'demo:reset' }, '*');
+          if (iframeRef.current?.contentWindow && expectedOrigin) {
+            iframeRef.current.contentWindow.postMessage({ type: 'demo:reset' }, expectedOrigin);
           }
         },
         reload: () => {
@@ -70,7 +74,7 @@ export const AppPreview = forwardRef<AppPreviewRef, AppPreviewProps>(
           }
         },
       }),
-      [src],
+      [src, expectedOrigin],
     );
 
     // 1. Lazy load trigger via IntersectionObserver (desktop only)
@@ -119,6 +123,7 @@ export const AppPreview = forwardRef<AppPreviewRef, AppPreviewProps>(
     // 3. postMessage listener for 'demo:ready'
     useEffect(() => {
       const handleMessage = (event: MessageEvent) => {
+        if (event.origin !== expectedOrigin) return;
         if (event.data?.type === 'demo:ready') {
           setIsLoaded(true);
         }
@@ -126,7 +131,7 @@ export const AppPreview = forwardRef<AppPreviewRef, AppPreviewProps>(
 
       window.addEventListener('message', handleMessage);
       return () => window.removeEventListener('message', handleMessage);
-    }, []);
+    }, [expectedOrigin]);
 
     // 4. Modal escape key listener and scroll locking
     useEffect(() => {
