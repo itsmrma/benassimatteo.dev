@@ -298,6 +298,14 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
       ? 'Cookie Policy'
       : 'Informativa sui Cookie';
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = `${pageTitle} — Matteo Benassi`;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [lang, pageTitle]);
+
   const pageSubtitle = isPrivacy
     ? lang === 'en'
       ? 'Information pursuant to Art. 13 of Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003.'
@@ -357,7 +365,7 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
         <VStack gap={3} width="100%">
           <HStack as="nav" gap={2} wrap="wrap" aria-label={lang === 'en' ? 'Legal documents' : 'Documenti legali'}>
             <Button
-              label={lang === 'en' ? 'Privacy Policy' : 'Privacy Policy'}
+              label="Privacy Policy"
               size="sm"
               variant={isPrivacy ? 'primary' : 'secondary'}
               href="/privacy"
@@ -368,7 +376,7 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
               }}
             />
             <Button
-              label={lang === 'en' ? 'Cookie Policy' : 'Cookie Policy'}
+              label="Cookie Policy"
               size="sm"
               variant={!isPrivacy ? 'primary' : 'secondary'}
               href="/cookies"
@@ -411,9 +419,9 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
               ))}
 
               {section.bullets && (
-                <VStack gap={1.5} width="100%" className="livrea-legal-list">
+                <VStack as="ul" gap={1.5} width="100%" className="livrea-legal-list">
                   {section.bullets.map((bullet, idx) => (
-                    <HStack key={idx} align="start" gap={2} width="100%">
+                    <HStack as="li" key={idx} align="start" gap={2} width="100%">
                       <Text type="code" size="sm" color="secondary" aria-hidden="true">
                         —
                       </Text>
@@ -429,7 +437,7 @@ export function LegalPage({ tab, onNavigate }: LegalPageProps) {
         </VStack>
 
         {/* Footer */}
-        <HStack justify="between" align="center" wrap="wrap" gap={3} width="100%" className="livrea-bottom-strip">
+        <HStack as="footer" justify="between" align="center" wrap="wrap" gap={3} width="100%" className="livrea-bottom-strip">
           <HStack align="center" gap={3} wrap="wrap">
             <Text type="code" size="sm" color="secondary">
               © 2026 Matteo Benassi · Mantova, Italy

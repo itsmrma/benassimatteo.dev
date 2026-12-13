@@ -189,6 +189,8 @@ export function TelemetryBackground() {
     };
 
     const handleScrollOrTouch = () => controller.handleScroll();
+    const handleScrollEnd = () => controller.settleScroll();
+    const supportsScrollEnd = 'onscrollend' in window;
 
     const handleVisibilityChange = () => {
       controller.handleVisibilityChange(document.visibilityState === 'hidden' || document.hidden);
@@ -208,6 +210,9 @@ export function TelemetryBackground() {
     window.addEventListener('blur', handleMouseLeave);
     window.addEventListener('scroll', handleScrollOrTouch, { passive: true });
     window.addEventListener('touchmove', handleScrollOrTouch, { passive: true });
+    if (supportsScrollEnd) {
+      window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    }
     document.addEventListener('visibilitychange', handleVisibilityChange);
     mediaQueryReducedMotion.addEventListener?.('change', handleReducedMotionChange);
     mediaQueryCoarsePointer.addEventListener?.('change', handlePointerChange);
@@ -343,6 +348,9 @@ export function TelemetryBackground() {
       window.removeEventListener('blur', handleMouseLeave);
       window.removeEventListener('scroll', handleScrollOrTouch);
       window.removeEventListener('touchmove', handleScrollOrTouch);
+      if (supportsScrollEnd) {
+        window.removeEventListener('scrollend', handleScrollEnd);
+      }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       mediaQueryReducedMotion.removeEventListener?.('change', handleReducedMotionChange);
       mediaQueryCoarsePointer.removeEventListener?.('change', handlePointerChange);

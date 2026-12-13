@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { HStack, VStack, Button, Text, Link } from '@astryxdesign/core';
 import { BottomSheet } from '@astryxdesign/core/BottomSheet';
 import { Icon } from '@astryxdesign/core/Icon';
@@ -32,6 +32,14 @@ export function MobileWaypointHud({
   const currentWaypoint = getSectorWaypoint(activeSector);
   const contactId = getContactSectorId();
 
+  useEffect(() => {
+    return () => {
+      if (pendingJump.current !== null) {
+        window.clearTimeout(pendingJump.current);
+      }
+    };
+  }, []);
+
   const jumpTo = (targetId: string) => {
     if (pendingJump.current !== null) window.clearTimeout(pendingJump.current);
     if (!isOpen) {
@@ -46,7 +54,7 @@ export function MobileWaypointHud({
   };
 
   return (
-    <VStack className="livrea-mobile-hud" gap={0} aria-label="Section navigation">
+    <VStack as="header" className="livrea-mobile-hud" gap={0}>
       <HStack align="center" justify="between" width="100%" className="livrea-mobile-hud-bar">
         <Button
           variant="ghost"
@@ -88,7 +96,7 @@ export function MobileWaypointHud({
             </Text>
           </HStack>
 
-          <VStack as="nav" gap={0} width="100%" aria-label="Page sections">
+          <VStack as="nav" gap={0} width="100%" aria-label="Mobile page sections">
             {SECTOR_WAYPOINTS.map((sector) => {
               const isActive = activeSector === sector.index;
               return (

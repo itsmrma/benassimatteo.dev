@@ -1,8 +1,12 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { Theme } from '@astryxdesign/core/theme';
 import { themeLivrea } from './themes';
 import { LivreaPortfolio } from './components/LivreaPortfolio';
-import { LegalPage, type LegalTab } from './components/LegalPage';
+import type { LegalTab } from './components/LegalPage';
+
+const LegalPage = lazy(() =>
+  import('./components/LegalPage').then((m) => ({ default: m.LegalPage })),
+);
 
 type AppRoute = '/' | '/privacy' | '/cookies';
 
@@ -21,6 +25,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
 
 export function App() {
   const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? resolveRoute(window.location.pathname) : '/',
   );
@@ -36,7 +41,12 @@ export function App() {
       setRoute(resolveRoute(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
   }, []);
 
   const handleNavigate = useCallback((target: AppRoute) => {
@@ -46,13 +56,24 @@ export function App() {
     setRoute(target);
   }, []);
 
-  const handleCopyEmail = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText('info@benassimatteo.dev');
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    }
-  };
+  const handleCopyEmail = useCallback(() => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText('info@benassimatteo.dev')
+      .then(() => {
+        setEmailCopied(true);
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current);
+        }
+        copyTimerRef.current = window.setTimeout(() => {
+          setEmailCopied(false);
+          copyTimerRef.current = null;
+        }, 2000);
+      })
+      .catch(() => {
+        setEmailCopied(false);
+      });
+  }, []);
 
   const legalTab: LegalTab | null =
     route === '/privacy' ? 'privacy' : route === '/cookies' ? 'cookies' : null;
@@ -60,7 +81,9 @@ export function App() {
   return (
     <Theme theme={themeLivrea} mode="dark">
       {legalTab ? (
-        <LegalPage tab={legalTab} onNavigate={handleNavigate} />
+        <Suspense fallback={null}>
+          <LegalPage tab={legalTab} onNavigate={handleNavigate} />
+        </Suspense>
       ) : (
         <LivreaPortfolio
           onCopyEmail={handleCopyEmail}
