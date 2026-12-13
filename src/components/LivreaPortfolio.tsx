@@ -629,9 +629,9 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             <ProductWindow
               title="Oxide — Projects, Terminals and Pull requests"
               src="/oxide-workspace.png"
-              alt="Oxide desktop interface showing Open Projects and Terminals on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
-              width={1920}
-              height={1200}
+              alt="Oxide native GPUI desktop interface showing Projects, Terminals and Files on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
+              width={2560}
+              height={1600}
               ratio={16 / 10}
               caption="Plain terminals with Command blocks beside GitHub pull requests"
               meta="v1.0 · MIT"
