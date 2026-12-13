@@ -574,8 +574,8 @@ export const SECTOR_WAYPOINTS: readonly SectorWaypoint[] = [
   { id: 'panel-1', num: '01', index: 1, title: 'About', label: 'Profile, highlights and links' },
   { id: 'panel-2', num: '02', index: 2, title: 'Hackathons', label: 'Team projects, 2025–2026' },
   { id: 'panel-3', num: '03', index: 3, title: 'Oxide', label: 'Desktop terminal for GitHub Projects' },
-  { id: 'panel-4', num: '04', index: 4, title: 'SyncForge', label: 'Audio and subtitle sync in Rust' },
-  { id: 'panel-5', num: '05', index: 5, title: 'scrobbl.rs', label: 'Self-hosted listening archive' },
+  { id: 'panel-4', num: '04', index: 4, title: 'scrobbl.rs', label: 'Self-hosted listening archive' },
+  { id: 'panel-5', num: '05', index: 5, title: 'SyncForge', label: 'Audio and subtitle sync in Rust' },
   { id: 'panel-6', num: '06', index: 6, title: 'Embedded & GIS', label: 'STM32 firmware and PostGIS platform' },
   { id: 'panel-7', num: '07', index: 7, title: 'More projects', label: 'Tools, home lab and side projects' },
   { id: 'panel-8', num: '08', index: 8, title: 'Education', label: 'UNIMORE, internship, diploma' },
@@ -742,19 +742,19 @@ export const OXIDE_SHOWCASE_PILLARS: ArchitecturePillar[] = [
     key: 'github',
     num: '02',
     title: 'GitHub & Code Workspace',
-    subtitle: 'Issues, Pull Requests & Monaco',
+    subtitle: 'Issues, Pull Requests & Editor',
     description:
-      'Issues and Pull request Surfaces in the right dock via gh alongside a split Monaco editor with on-demand language servers.',
+      'Issues and Pull request Surfaces in the right dock via gh alongside a native GPUI Code editor with tree-sitter highlighting and on-demand language servers.',
     spec: 'gh CLI · checks & auto-merge · LSP on demand',
   },
   {
-    key: 'tauri2',
+    key: 'gpui',
     num: '03',
-    title: 'Tauri 2 IPC Bridge',
-    subtitle: 'Native OS Rust Core',
+    title: 'Native GPUI & Rust Core',
+    subtitle: 'GPU-Accelerated Desktop App',
     description:
-      'oxide-core owns files, SQLite state, and shells behind typed tauri-specta IPC, with signed in-app and APT/DNF updates.',
-    spec: 'Tauri 2 · tauri-specta · signed updates',
+      'oxide-app renders a custom GPU-accelerated vt100 terminal grid in GPUI, while oxide-core owns files, SQLite state, and shells with signed in-app and APT/DNF updates.',
+    spec: 'GPUI · oxide-core · signed updates',
   },
 ];
 

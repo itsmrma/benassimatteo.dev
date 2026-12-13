@@ -275,8 +275,8 @@ test('mobileWaypointHud: SECTOR_WAYPOINTS contains all 9 telemetry sectors', () 
     { num: '01', id: 'panel-1', title: 'About' },
     { num: '02', id: 'panel-2', title: 'Hackathons' },
     { num: '03', id: 'panel-3', title: 'Oxide' },
-    { num: '04', id: 'panel-4', title: 'SyncForge' },
-    { num: '05', id: 'panel-5', title: 'scrobbl.rs' },
+    { num: '04', id: 'panel-4', title: 'scrobbl.rs' },
+    { num: '05', id: 'panel-5', title: 'SyncForge' },
     { num: '06', id: 'panel-6', title: 'Embedded & GIS' },
     { num: '07', id: 'panel-7', title: 'More projects' },
     { num: '08', id: 'panel-8', title: 'Education' },
@@ -421,7 +421,7 @@ test('touchSafePreview: replaces microscopic inline iframe with crisp showcase c
   const pillarKeys = mobileMode.pillars.map((p) => p.key);
   assert.ok(pillarKeys.includes('projects'), 'Includes Projects & Terminals pillar');
   assert.ok(pillarKeys.includes('github'), 'Includes GitHub & Code Workspace pillar');
-  assert.ok(pillarKeys.includes('tauri2'), 'Includes Tauri 2 IPC Bridge pillar');
+  assert.ok(pillarKeys.includes('gpui'), 'Includes Native GPUI & Rust Core pillar');
 
   // Desktop check: desktop mounts iframe directly
   const desktopMode = getAppPreviewMode({ isMobile: false });

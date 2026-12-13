@@ -573,7 +573,7 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
       {/* 03 — Oxide */}
       <VStack as="section" id="panel-3" className="livrea-panel livrea-panel-03">
         <VStack justify="between" height="100%" width="100%" className="livrea-panel-inner">
-          <SectorHeader num="03" label="Oxide" meta="Tauri 2 · Rust" />
+          <SectorHeader num="03" label="Oxide" meta="GPUI · Rust" />
 
           <HStack justify="between" align="center" gap={6} width="100%" className="livrea-project-split-layout">
             <VStack gap={5} className="livrea-split-left-col">
@@ -597,10 +597,10 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
                   Opens local or cloned GitHub Projects with multiple plain shells, Warp-like Command blocks and Session restore — run any CLI or agent like claude or codex natively.
                 </Pillar>
                 <Pillar n="02" title="GitHub and Code workspace">
-                  Built-in Issues and Pull request Surfaces through gh (checks, reviews, auto-merge) alongside a split Monaco editor with on-demand language servers.
+                  Built-in Issues and Pull request Surfaces through gh (checks, reviews, auto-merge) alongside a native GPUI Code editor with tree-sitter highlighting and on-demand language servers.
                 </Pillar>
                 <Pillar n="03" title="Rust core and signed updates">
-                  oxide-core owns files, SQLite state and PTY shells behind typed tauri-specta IPC, with signed in-app updates and APT/DNF repositories.
+                  oxide-core owns files, SQLite state, GitHub CLI and PTY shells with no UI dependency, while oxide-app renders in native GPUI with signed in-app and APT/DNF updates.
                 </Pillar>
               </VStack>
 
@@ -629,9 +629,9 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
             <ProductWindow
               title="Oxide — Projects, Terminals and Pull requests"
               src="/oxide-workspace.png"
-              alt="Oxide desktop interface showing Open Projects and Terminals on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
-              width={1920}
-              height={1200}
+              alt="Oxide native GPUI desktop interface showing Projects, Terminals and Files on the left, Command blocks in the center terminal, and a GitHub Pull request with CI checks on the right"
+              width={2560}
+              height={1600}
               ratio={16 / 10}
               caption="Plain terminals with Command blocks beside GitHub pull requests"
               meta="v1.0 · MIT"
@@ -645,73 +645,10 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
         </VStack>
       </VStack>
 
-      {/* 04 — SyncForge */}
+      {/* 04 — scrobbl.rs */}
       <VStack as="section" id="panel-4" className="livrea-panel livrea-panel-04">
         <VStack justify="between" height="100%" width="100%" className="livrea-panel-inner">
-          <SectorHeader num="04" label="SyncForge" meta="Rust FFT · Tauri 2" />
-
-          <HStack justify="between" align="center" gap={6} width="100%" className="livrea-project-split-layout">
-            <VStack gap={5} className="livrea-split-left-col">
-              <VStack gap={3}>
-                <HStack align="center" gap={3}>
-                  <img src="/syncforge-icon.svg" alt="" width={48} height={48} className="livrea-project-logo" loading="lazy" decoding="async" />
-                  <Heading level={2} className="livrea-massive-title">{syncforgeProj.title}</Heading>
-                </HStack>
-                <HStack align="center" gap={2} wrap="wrap">
-                  <Text type="code" size="sm" className="livrea-role-badge">Creator</Text>
-                  <Text size="sm" color="secondary">Desktop app, CLI and MCP server</Text>
-                </HStack>
-                <Text as="p" color="primary" className="livrea-project-lead">{syncforgeProj.description}</Text>
-                <Text type="code" size="sm" color="secondary">{syncforgeProj.stack} · MCP server</Text>
-              </VStack>
-
-              <VStack gap={0} width="100%" className="livrea-pillars-list">
-                <Pillar n="01" title="FFT waveform cross-correlation">
-                  Finds the offset between two audio streams in Rust, without external audio libraries.
-                </Pillar>
-                <Pillar n="02" title="Lossless MKV stream pipeline">
-                  Extracts and shifts subtitle and audio tracks without lossy video re-encoding.
-                </Pillar>
-                <Pillar n="03" title="Model Context Protocol server">
-                  Includes an MCP server with 20 media tools for Claude Code and Cursor.
-                </Pillar>
-              </VStack>
-
-              <HStack gap={2} wrap="wrap">
-                <Button
-                  label="View on GitHub"
-                  variant="primary"
-                  href={syncforgeProj.href}
-                  {...external}
-                  endContent={extIcon}
-                  aria-label="View on GitHub — SyncForge"
-                />
-              </HStack>
-            </VStack>
-
-            <ProductWindow
-              title="SyncForge — waveform and audio DSP"
-              src="/syncforge-preview.gif"
-              alt="SyncForge desktop preview with waveform analysis"
-              width={960}
-              height={540}
-              ratio={16 / 9}
-              caption="Batch track alignment and metadata editing"
-              meta="FFmpeg + Rust"
-            />
-          </HStack>
-
-          <HStack justify="between" align="center" width="100%" className="livrea-bottom-strip livrea-intermediate-strip">
-            <Text type="code" size="sm" color="secondary">Frequency-domain cross-correlation</Text>
-            <Text type="code" size="sm" color="secondary">2026 · Rust / Tauri 2</Text>
-          </HStack>
-        </VStack>
-      </VStack>
-
-      {/* 05 — scrobbl.rs */}
-      <VStack as="section" id="panel-5" className="livrea-panel livrea-panel-05">
-        <VStack justify="between" height="100%" width="100%" className="livrea-panel-inner">
-          <SectorHeader num="05" label="scrobbl.rs" meta="Rust · SQLite" />
+          <SectorHeader num="04" label="scrobbl.rs" meta="Rust · SQLite" />
 
           <HStack justify="between" align="center" gap={6} width="100%" className="livrea-project-split-layout">
             <VStack gap={5} className="livrea-split-left-col">
@@ -777,6 +714,69 @@ export function LivreaPortfolio({ onCopyEmail, emailCopied, onNavigate }: Livrea
           <HStack justify="between" align="center" width="100%" className="livrea-bottom-strip livrea-intermediate-strip">
             <Text type="code" size="sm" color="secondary">Async Rust daemon · embedded SQLite WAL</Text>
             <Text type="code" size="sm" color="secondary">2026 · v1.0</Text>
+          </HStack>
+        </VStack>
+      </VStack>
+
+      {/* 05 — SyncForge */}
+      <VStack as="section" id="panel-5" className="livrea-panel livrea-panel-05">
+        <VStack justify="between" height="100%" width="100%" className="livrea-panel-inner">
+          <SectorHeader num="05" label="SyncForge" meta="Rust FFT · Tauri 2" />
+
+          <HStack justify="between" align="center" gap={6} width="100%" className="livrea-project-split-layout">
+            <VStack gap={5} className="livrea-split-left-col">
+              <VStack gap={3}>
+                <HStack align="center" gap={3}>
+                  <img src="/syncforge-icon.svg" alt="" width={48} height={48} className="livrea-project-logo" loading="lazy" decoding="async" />
+                  <Heading level={2} className="livrea-massive-title">{syncforgeProj.title}</Heading>
+                </HStack>
+                <HStack align="center" gap={2} wrap="wrap">
+                  <Text type="code" size="sm" className="livrea-role-badge">Creator</Text>
+                  <Text size="sm" color="secondary">Desktop app, CLI and MCP server</Text>
+                </HStack>
+                <Text as="p" color="primary" className="livrea-project-lead">{syncforgeProj.description}</Text>
+                <Text type="code" size="sm" color="secondary">{syncforgeProj.stack} · MCP server</Text>
+              </VStack>
+
+              <VStack gap={0} width="100%" className="livrea-pillars-list">
+                <Pillar n="01" title="FFT waveform cross-correlation">
+                  Finds the offset between two audio streams in Rust, without external audio libraries.
+                </Pillar>
+                <Pillar n="02" title="Lossless MKV stream pipeline">
+                  Extracts and shifts subtitle and audio tracks without lossy video re-encoding.
+                </Pillar>
+                <Pillar n="03" title="Model Context Protocol server">
+                  Includes an MCP server with 20 media tools for Claude Code and Cursor.
+                </Pillar>
+              </VStack>
+
+              <HStack gap={2} wrap="wrap">
+                <Button
+                  label="View on GitHub"
+                  variant="primary"
+                  href={syncforgeProj.href}
+                  {...external}
+                  endContent={extIcon}
+                  aria-label="View on GitHub — SyncForge"
+                />
+              </HStack>
+            </VStack>
+
+            <ProductWindow
+              title="SyncForge — waveform and audio DSP"
+              src="/syncforge-preview.gif"
+              alt="SyncForge desktop preview with waveform analysis"
+              width={960}
+              height={540}
+              ratio={16 / 9}
+              caption="Batch track alignment and metadata editing"
+              meta="FFmpeg + Rust"
+            />
+          </HStack>
+
+          <HStack justify="between" align="center" width="100%" className="livrea-bottom-strip livrea-intermediate-strip">
+            <Text type="code" size="sm" color="secondary">Frequency-domain cross-correlation</Text>
+            <Text type="code" size="sm" color="secondary">2026 · Rust / Tauri 2</Text>
           </HStack>
         </VStack>
       </VStack>

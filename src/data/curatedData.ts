@@ -75,11 +75,23 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline: 'Co-founder · v1.0 · Open Source',
     description:
       'Open-source desktop terminal app that knows your GitHub Projects: open a Project, run as many plain shells as you like in its folder, and keep files, Issues and pull requests at hand.',
-    stack: 'Rust · Tauri 2 · React',
+    stack: 'Rust · GPUI',
     href: 'https://github.com/getoxide/oxide',
     website: 'https://getoxide.dev',
     badge: 'v1.0 · MIT',
     highlight: true,
+  },
+  {
+    id: 'scrobbl',
+    title: 'scrobbl.rs',
+    year: '2026',
+    tagline: 'Self-hosted listening archive & daemon · v1.0',
+    description:
+      'Single-owner, self-hosted music listening archive and analytics daemon. Collects Spotify listens, imports Spotify & ListenBrainz archives, and lets a local Qwen3.5 2B model answer questions via sandboxed SQL.',
+    stack: 'Rust · SQLite WAL · React · Axum',
+    href: 'https://github.com/itsmrma/scrobbl-rs',
+    website: 'https://scrobblrs.benassimatteo.dev',
+    badge: 'v1.0 · GPL-3.0',
   },
   {
     id: 'syncforge',
@@ -111,18 +123,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Bare-metal C irrigation firmware for an ARM Cortex-M4: no OS, under 16 KB of SRAM, checks the rain forecast over Wi-Fi before opening the valves.',
     stack: 'C · STM32 · TCP/IP',
     href: 'https://github.com/itsmrma/STM32CentralinaGettiniWiFI',
-  },
-  {
-    id: 'scrobbl',
-    title: 'scrobbl.rs',
-    year: '2026',
-    tagline: 'Self-hosted listening archive & daemon · v1.0',
-    description:
-      'Single-owner, self-hosted music listening archive and analytics daemon. Collects Spotify listens, imports Spotify & ListenBrainz archives, and lets a local Qwen3.5 2B model answer questions via sandboxed SQL.',
-    stack: 'Rust · SQLite WAL · React · Axum',
-    href: 'https://github.com/itsmrma/scrobbl-rs',
-    website: 'https://scrobblrs.benassimatteo.dev',
-    badge: 'v1.0 · GPL-3.0',
   },
 ];
 
@@ -264,15 +264,6 @@ export const CHRONOLOGICAL_MILESTONES: MilestoneItem[] = [
     href: 'https://github.com/itsmrma/STM32CentralinaGettiniWiFI',
   },
   {
-    id: 'm-syncforge',
-    year: '2026',
-    title: 'SyncForge',
-    subtitle: 'Desktop App & CLI & MCP Server',
-    description: 'Lossless audio/subtitle alignment using FFT cross-correlation in Rust, with FFmpeg remuxing.',
-    stack: 'Rust · Tauri 2 · FFmpeg',
-    href: 'https://github.com/itsmrma/SyncForge',
-  },
-  {
     id: 'm-scrobbl',
     year: '2026',
     title: 'scrobbl.rs',
@@ -280,6 +271,15 @@ export const CHRONOLOGICAL_MILESTONES: MilestoneItem[] = [
     description: 'Single-binary Rust daemon collecting Spotify plays, importing Spotify/ListenBrainz archives, and querying a sandboxed SQLite projection with local AI.',
     stack: 'Rust · React · SQLite',
     href: 'https://github.com/itsmrma/scrobbl-rs',
+  },
+  {
+    id: 'm-syncforge',
+    year: '2026',
+    title: 'SyncForge',
+    subtitle: 'Desktop App & CLI & MCP Server',
+    description: 'Lossless audio/subtitle alignment using FFT cross-correlation in Rust, with FFmpeg remuxing.',
+    stack: 'Rust · Tauri 2 · FFmpeg',
+    href: 'https://github.com/itsmrma/SyncForge',
   },
   {
     id: 'm-smartbeam',
@@ -304,8 +304,8 @@ export const CHRONOLOGICAL_MILESTONES: MilestoneItem[] = [
     year: '2026 · now',
     title: 'Oxide',
     subtitle: 'Co-founder · v1.0 · Open Source',
-    description: 'Desktop terminal app for GitHub Projects with plain shells, Command blocks, a split Monaco Code workspace, and Issues & pull request Surfaces. Conceived and co-founded with Lorenzo Cavallini.',
-    stack: 'Rust · Tauri 2 · React',
+    description: 'Desktop terminal app for GitHub Projects with plain shells, Command blocks, a native GPUI Code workspace, and Issues & pull request Surfaces. Conceived and co-founded with Lorenzo Cavallini.',
+    stack: 'Rust · GPUI',
     href: 'https://github.com/getoxide/oxide',
     isLargest: true,
     isInProgress: true,
