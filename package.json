@@ -21,7 +21,7 @@
     "@astryxdesign/cli": "^0.7.17",
     "@astryxdesign/core": "^0.7.17",
     "@astryxdesign/theme-neutral": "^0.7.17",
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@heroicons/react": "^2.2.0",
